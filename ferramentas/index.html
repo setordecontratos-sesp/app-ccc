@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- ═══ SEO & Identidade Institucional ══════════════════════════════════ -->
+    <title>Ferramentas | Diretoria de Estratégia e Tecnologia — SESP-PR.DEST.CCC</title>
+    <meta name="description"
+        content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC. Ferramentas de produtividade para documentos, cálculos de vigência contratual e consultas públicas, para o uso responsável e eficiente de recursos públicos.">
+    <meta name="keywords"
+        content="SESP, DEST, Secretaria de Segurança Pública, Paraná, SESP-PR, ferramentas, máscara CPF, máscara CNPJ, eProtocolo, GMS, vigência de contrato, consulta CNPJ, BrasilAPI, transparência pública, gestão pública">
+    <meta name="author" content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <meta name="application-name" content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <meta name="generator" content="Vanilla JS — sem frameworks">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0d3b6e">
+
+    <!-- Ferramenta interna: não deve ser indexada por buscadores públicos -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Privacidade: nenhuma URL interna vaza para serviços externos -->
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: https: blob:; font-src 'self' https://cdn.jsdelivr.net data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://brasilapi.com.br;">
+
+    <!-- ═══ Open Graph — compartilhamento interno (Teams, e-mail, etc.) ════ -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ferramentas | Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <meta property="og:description"
+        content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC. Ferramentas internas para gestão responsável de contratos públicos.">
+    <meta property="og:image" content="../src/images/logo-sesp-dest.png">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+
+    <link rel="shortcut icon" href="../src/images/favicon.png" type="image/x-icon">
+    <!-- Anti-flash: aplica tema e fonte antes do CSS renderizar -->
+    <script>
+        (function () {
+            var t = localStorage.getItem('dest-theme') ||
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+            var f = localStorage.getItem('dest-font-size');
+            if (f) { var m = { sm: '14px', md: '16px', lg: '18px' }; document.documentElement.style.fontSize = m[f] || '16px'; }
+        })();
+    </script>
+    <link rel="stylesheet" href="../src/styles/ferramentas.css?v=20260330">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+        crossorigin="anonymous">
+    <!-- Mammoth: converter DOCX → HTML -->
+    <script src="https://unpkg.com/mammoth/mammoth.browser.min.js" crossorigin="anonymous"></script>
+    <!-- PizZip: manipular ZIP/DOCX (necessário para DocxTemplater e headers/footers) -->
+    <script src="https://cdn.jsdelivr.net/npm/pizzip@3.2.0/dist/pizzip.min.js" crossorigin="anonymous"></script>
+    <!-- DocxTemplater: preencher placeholders mantendo formatação DOCX original -->
+    <script src="https://cdn.jsdelivr.net/npm/docxtemplater@3.67.3/build/docxtemplater.js"
+        crossorigin="anonymous"></script>
+    <!-- em ferramentas/index.html -->
+    <link rel="manifest" href="../manifest.json">
+
+    <!-- Configuração para instalação como PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <link rel="apple-touch-icon" href="../src/images/icon-192.png">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="../" style="display: flex; align-items: center; text-decoration: none;">
+                <img width="70" src="../src/images/logo-sesp-dest.png"
+                    alt="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC" style="margin-right: 12px;">
+                <span style="color: white; font-weight: bold;">Ferramentas</span>
+            </a>
+        </div>
+        <nav>
+            <a href="../fsppr" class="header-link">
+                <i class="bi bi-shield-exclamation " aria-hidden="true"></i><span>Unidades-fsp</span>
+            </a>
+            <a href="../" title="Ir para Início CCC" class="header-link">
+                <i class="bi-house" aria-hidden="true"></i>
+                <span class="nav-label">Início</span>
+            </a>
+        </nav>
+    </header>
+    <div class="ui-controls-bar" aria-label="Preferências de exibição">
+        <div class="font-size-group" role="group" aria-label="Tamanho da fonte">
+            <button class="ctrl-btn font-btn-sm" data-font="sm" title="Fonte pequena"
+                aria-label="Fonte pequena">A</button>
+            <button class="ctrl-btn font-btn-md" data-font="md" title="Fonte média" aria-label="Fonte média">A</button>
+            <button class="ctrl-btn font-btn-lg" data-font="lg" title="Fonte grande"
+                aria-label="Fonte grande">A</button>
+        </div>
+        <button class="ctrl-btn theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro"
+            title="Alternar tema claro/escuro">
+            <i class="bi bi-sun-fill" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <!-- TAB NAVIGATION -->
+            <!-- <details> só visível no mobile via CSS; tab-nav fora do details para funcionar no desktop -->
+            <details id="mobile-tab-details">
+                <summary><i class="bi bi-list" aria-hidden="true"></i> Menu de Ferramentas</summary>
+            </details>
+            <div class="tab-nav" id="main-tab-nav" role="tablist">
+                <button class="tab-btn active" data-tab="planilhas" title="Planilhas de trabalho"><i
+                        class="bi bi-file-earmark-spreadsheet tab-icon" aria-hidden="true"></i>Planilhas</button>
+                <button class="tab-btn" data-tab="documentos" title="Modelos de documentos"><i
+                        class="bi bi-folder tab-icon" aria-hidden="true"></i>Documentos</button>
+                <button class="tab-btn" data-tab="editor" title="Editor de documentos com parâmetros"><i
+                        class="bi bi-file-earmark-text tab-icon" aria-hidden="true"></i>Editor</button>
+                <button class="tab-btn" data-tab="mascaras" title="Máscaras - remover e aplicar máscaras"><i
+                        class="bi bi-tools tab-icon" aria-hidden="true"></i>Máscaras</button>
+                <button class="tab-btn" data-tab="datas" title="Conversões e cálculos"><i
+                        class="bi bi-arrow-repeat tab-icon" aria-hidden="true"></i>Conversor</button>
+                <button class="tab-btn" data-tab="consultas" title="Consultas públicas (CNPJ)"><i
+                        class="bi bi-search tab-icon" aria-hidden="true"></i>Consultas</button>
+                <button class="tab-btn" data-tab="settings" title="Configurações gerais"><i class="bi bi-gear tab-icon"
+                        aria-hidden="true"></i>Configurações</button>
+            </div>
+            <!-- <input type="" ABA 0: PLANILHAS -->
+            <div id="planilhas" class="tab-content active">
+                <div class="tab-title">Planilhas de Trabalho</div>
+                <div class="tab-panel-body">
+                    <div class="subtab-nav" role="tablist" aria-label="Ano de referência">
+                        <button class="subtab-btn active" data-subtab="sub-plan-2027">
+                            <i class="bi bi-calendar-check" aria-hidden="true"></i><span>2027</span>
+                        </button>
+                        <button class="subtab-btn" data-subtab="sub-plan-2026">
+                            <i class="bi bi-calendar-check" aria-hidden="true"></i><span>2026</span>
+                        </button>
+                        <button class="subtab-btn" data-subtab="sub-plan-2025">
+                            <i class="bi bi-calendar2" aria-hidden="true"></i><span>2025</span>
+                        </button>
+                        <button class="subtab-btn" data-subtab="sub-plan-vencidos">
+                            <i class="bi bi-archive" aria-hidden="true"></i><span>Vencidos</span>
+                        </button>
+                        <button class="subtab-btn" data-subtab="sub-plan-unidades-fsp">
+                            <i class="bi bi-shield-exclamation" aria-hidden="true"></i><span>Unidades-fsp</span>
+                        </button>
+                    </div>
+                    <div class="subtab-contents">
+
+                        <!-- SUBTAB 2027 -->
+                        <div id="sub-plan-2027" class="subtab-content active">
+                            <div class="sheet-grid">
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1soaQnV6c5x08Sll2Ob3JZXoUd7lo0ILwUdAR4g1RNBE/edit?usp=sharing"
+                                    label="Contratos_2027" title="Contratos 2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1aWGimwdTS_RP6afxc0lpFKa2rPmqSkrfptmbNzkLW8k/edit?usp=sharing"
+                                    label="Aditivos_2027" title="Aditivos_2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1IQjnUyRPXw1fpBwXvqu5FE7gAfPO7zfLOSUibMNtOgU/edit?usp=sharing"
+                                    label="Apostilamentos_2027" title="Apostilamentos_2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1y5u7mnqiRHcDmoY6CWPjA2hoPuuds8Mi8lTHB35AKow/edit?usp=sharing"
+                                    label="Facilities_2027" title="Facilities 2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1tCjw8-6GvMddFT_A5mSPhF6uidvJ13UAmErKHFtsFqw/edit?usp=sharing"
+                                    label="Cont.Locação_2027" title="Locação de Imóveis 2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1ZELu0S_N-MAbSMnDVhYztY8s3GF2IuXqnCTwRkcbzv8/edit?usp=sharing"
+                                    label="Viaturômetro_2027" title="Viaturômetro_2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1lM0YDXp8Oac0t38el4Q3o9Nxbz_pgJY0Cs0v_wLJhJk/edit?usp=sharing"
+                                    label="Convênios_2027" title="Convênios_2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1_inB7-DzztpeiCnphVL6iiHBsMz5seQmCccNDeVNXUQ/edit?usp=sharing"
+                                    label="Cont.Convênios_2027" title="Controle de Convênios_2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/162KNcAJ9Hp_7nfJrfl0R_rNaLvSMVJuJ2z8ndXxd_Js/edit?usp=sharing"
+                                    label="Cont_Public_2027" title="Controle de Publicação_2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1WBdnz44CNAsLtD0d4BWgleaXSY1Iib1gAgX8HT9QnuQ/edit?usp=sharing"
+                                    label="Doc_Numerados_2027" title="Documentos Numerados 2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1IeLPXyiaS-CFGTiNb3l0L3Aotx8xDvLxHkFZxu8NhjQ/edit?usp=sharing"
+                                    label="Recisões_2027" title="Recisões 2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1pq4WMpEsv4OG9oL0eQ5XXN1u6xlLDs10nWh-hWeWc6I/edit?usp=sharing"
+                                    label="Monitor_2027" title="Painel de Monitoramento_2027"></sheet-card>
+                            </div>
+                        </div>
+                        <!-- SUBTAB 2026 -->
+                        <div id="sub-plan-2026" class="subtab-content">
+                            <div class="sheet-grid">
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1fNiFh5qfqjMN4mcTCGgFCaiXirO9VSh9-2m80DL1Fyk/edit?usp=sharing"
+                                    label="Contratos_2026" title="Contratos 2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1mEzOlxioM1U2JcRtWcyZ6QWb_8Lsv3D-NG7ApRftiyU/edit?usp=sharing"
+                                    label="Facilities_2026" title="Facilities 2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1WaJC0mKkVJwe1eiV4IyyRJhkGpGIZRL-CdPbEGZeOe4/edit?usp=sharing"
+                                    label="Cont.Locação_2026" title="Locação de Imóveis 2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1n7sKYlugnSQ0kHJU-RE2OPFB79zf7mbIC3uVglWFhPA/edit?usp=sharing"
+                                    label="Convênios_2026" title="Convênios_2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1LE4G6zC1HdA_In6QptjRlguCQRqyKlG3UjctT2Dm5RY/edit?usp=sharing"
+                                    label="Cont.Convênios_2026" title="Controle de Convênios_2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1xEyqhA0_bbHSk0kalF8LmcJXr7ZkpKvU-55j8OsN3ro/edit?usp=sharing"
+                                    label="Cont_Public_2026" title="Controle de Publicação_2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1eXfZKHsUUSpDY6hHR8_rcymu6vp03itqQDIKziqA09g/edit?usp=sharing"
+                                    label="Doc_Numerados_2026" title="Documentos Numerados 2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1XgR35rM4Rv9brpRRQ366IXLd_7HA0vAeWrvYZ1igetQ/edit?usp=sharing"
+                                    label="Recisões_2026" title="Recisões 2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1iR3gTQERTyHK3O1rNM6EjmTR3oWrVU2I8FL6wKBSBsE/edit?usp=sharing"
+                                    label="Aditivos_2026" title="Aditivos_2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1LwCFcQ1zjFyPbJk_gtussnQRwXPd0ErOA6dJeNcy3uI/edit?usp=sharing"
+                                    label="Apostilamentos_2026" title="Apostilamentos_2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1YmdsqJqCoeAvWuCPXZSpnTgjfcrq5HC5IUR5JqJlrQQ/edit?usp=sharing"
+                                    label="Viaturômetro_2026" title="Viaturômetro_2026"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1ZQqCsJydQxK4zrQmiWCQqjGqrDsQjTVU5w4v8Rez9V0/edit?usp=sharing"
+                                    label="Monitor_2026" title="Painel de Monitoramento_2026"></sheet-card>
+                            </div>
+                        </div>
+
+                        <!-- SUBTAB 2025 -->
+                        <div id="sub-plan-2025" class="subtab-content">
+                            <div class="sheet-grid">
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1aO11ZcWYhSLfV2nLPAUq6_8rwYD2o6yD3jr8bebyfRc/edit?usp=sharing"
+                                    label="Contratos_2025" title="Contratos"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1lJhwg8f2C965TFhOQXL0RE1a9aWzpTqO_vfbbSfp6IQ/edit?usp=sharing"
+                                    label="Convênios_2025" title="Convênios 2025"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/19Mgypz4nsbnGjLVm8Mka1_sr0FOH6dgH5h7-OJMRlvo/edit?usp=sharing"
+                                    label="Cont.Convênios_2025" title="Controle de Convênios 2025"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1r1G5QjlMbTaS3AHOUFXwMMjxL3JBOgWp_PkYDUeTXaU/edit?usp=sharing"
+                                    label="Cont.Loc_2025" title="Controle de Locação 2025"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1C0zHZkd67TKJ81yZ0zcAN03a0uMAStV85y-1lk9ABFs/edit?usp=sharing"
+                                    label="Cont.Public_2025" title="Controle de Publicações 2025"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1okliYB9lC9LHn49CROPXAjj7yDiggOl1tijRbz_BLEA/edit?usp=sharing"
+                                    label="Recisões_2025" title="Recisões 2025"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1CsJH55x6vvvk7yc_JB-EUGuLNzrrIipjB1w3lTiSuUY/edit?usp=sharing"
+                                    label="Aditivos_2025" title="Aditivos 2025"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/10qPDz7ohDxjuMwN0XUru9B4Q_USwkTLrX9e1oLvHgP4/edit?usp=sharing"
+                                    label="Apostilamentos_2025" title="Apostilamentos 2025"></sheet-card>
+                            </div>
+                        </div>
+                        <!-- VENCIDOS -->
+                        <div id="sub-plan-vencidos" class="subtab-content">
+                            <div class="sheet-grid">
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1LPwgKIMJYtyo8b046rYpasthgvke-1AfvCa5RwCXiRY/edit?usp=sharing"
+                                    label="VENCIDOS" title="Contratos Vencidos">
+                                </sheet-card>
+                            </div>
+                        </div>
+                        <!-- UNIDADES FSP -->
+                        <div id="sub-plan-unidades-fsp" class="subtab-content">
+                            <div class="sheet-grid">
+                                <sheet-card href="" label="CONTRATOS_FSP" title="Contratos FSP 2027">
+                                </sheet-card>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /tab-panel-body -->
+            </div>
+            <!-- ABA 1: DOCUMENTOS -->
+            <div id="documentos" class="tab-content">
+                <div class="tab-title">Modelos de Documentos</div>
+                <div class="tab-panel-body">
+                    <div class="subtab-nav" role="tablist" aria-label="Ano de referência">
+                        <button class="subtab-btn active" data-subtab="sub-doc-2027">
+                            <i class="bi bi-calendar-check" aria-hidden="true"></i><span>2027</span>
+                        </button>
+                        <button class="subtab-btn" data-subtab="sub-doc-2026">
+                            <i class="bi bi-calendar-check" aria-hidden="true"></i><span>2026</span>
+                        </button>
+                        <button class="subtab-btn" data-subtab="sub-doc-2025">
+                            <i class="bi bi-calendar2" aria-hidden="true"></i><span>2025</span>
+                        </button>
+                        <button class="subtab-btn" data-subtab="sub-doc-diversos">
+                            <i class="bi bi-archive" aria-hidden="true"></i><span>Docs Diversos</span>
+                        </button>
+                        <button class="subtab-btn" data-subtab="sub-doc-instituc">
+                            <i class="bi bi-archive" aria-hidden="true"></i><span>Institucional</span>
+                        </button>
+                    </div>
+                    <div class="subtab-contents">
+                        <!-- SUBTAB 2027 -->
+                        <div id="sub-doc-2027" class="subtab-content active">
+                            <div class="sheet-grid">
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1RQlRWiZjOuIb8E3R_bG29KHENqYr0pHA?usp=sharing"
+                                    label="ADITIVOS" title="Termos Aditivos: Contratos 202">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1LDeMAbq1BnbfAjZFrZgN8bLE7bBuc7uK?usp=sharing"
+                                    label="APOSTILAMENTOS" title="Apostilamentos: Contratos 202">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1iwzZ10lrEK2_Q33H4NKe-EPdq41ylSAH?usp=sharing"
+                                    label="CHECK-LIST" title="Checklist conforme Lei 15.608-2007 e 14.133-2021">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1-IJJnzEBbtTGBm0fBvH2tt-tvLVS8t1Y?usp=sharing"
+                                    label="CONTRATOS" title="Modelo de Contratos 202">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1xqh8IdxWNgJ3YqVRe7aEJvueS5A31yO9?usp=sharing"
+                                    label="CONVÊNIOS" title="Modelo de Convênios 202">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1v3rOi9dnX-K70FSS-zeTcqWrvCjWCB6V?usp=sharing"
+                                    label="CREDENCIAMENTOS" title="Modelo de Contratos 202">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/199ezZI0amwZ78_lRoST9IL8ocv5LLcJH?usp=sharing"
+                                    label="DEC.AUTENT." title="Declaração de Autenticidade Padrão 202">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1QWnlsx5NLC7fWjMPpRYPavqypsSBTKXo?usp=sharing"
+                                    label="DESPACHOS" title="Modelo de Despacho 202">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1qQL87kVdTRsGA5T1BLOom1bOEvBiWbsV?usp=sharing"
+                                    label="LOC.IMÓVEL" title="Modelo de Locação de Imóveis 202">
+                                </folder-card>
+
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1cTzQ8xqf50mhUTBxK4CgBtsNcLB8Lmhk?usp=sharing"
+                                    label="RESCISÕES" title="Modelos de Recisão Contratual 202">
+                                </folder-card>
+
+                            </div>
+                        </div>
+                        <!-- SUBTAB 2026 -->
+                        <div id="sub-doc-2026" class="subtab-content ">
+                            <div class="sheet-grid">
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1RQlRWiZjOuIb8E3R_bG29KHENqYr0pHA?usp=sharing"
+                                    label="ADITIVOS" title="Termos Aditivos: Contratos 2026">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1LDeMAbq1BnbfAjZFrZgN8bLE7bBuc7uK?usp=sharing"
+                                    label="APOSTILAMENTOS" title="Apostilamentos: Contratos 2026">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1iwzZ10lrEK2_Q33H4NKe-EPdq41ylSAH?usp=sharing"
+                                    label="CHECK-LIST" title="Checklist conforme Lei 15.608-2007 e 14.133-2021">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1-IJJnzEBbtTGBm0fBvH2tt-tvLVS8t1Y?usp=sharing"
+                                    label="CONTRATOS" title="Modelo de Contratos 2026">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1xqh8IdxWNgJ3YqVRe7aEJvueS5A31yO9?usp=sharing"
+                                    label="CONVÊNIOS" title="Modelo de Convênios 2026">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1v3rOi9dnX-K70FSS-zeTcqWrvCjWCB6V?usp=sharing"
+                                    label="CREDENCIAMENTOS" title="Modelo de Contratos 2026">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/199ezZI0amwZ78_lRoST9IL8ocv5LLcJH?usp=sharing"
+                                    label="DEC.AUTENT." title="Declaração de Autenticidade Padrão 2026">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1QWnlsx5NLC7fWjMPpRYPavqypsSBTKXo?usp=sharing"
+                                    label="DESPACHOS" title="Modelo de Despacho 2026">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1qQL87kVdTRsGA5T1BLOom1bOEvBiWbsV?usp=sharing"
+                                    label="LOC.IMÓVEL" title="Modelo de Locação de Imóveis 2026">
+                                </folder-card>
+
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1cTzQ8xqf50mhUTBxK4CgBtsNcLB8Lmhk?usp=sharing"
+                                    label="RESCISÕES" title="Modelos de Recisão Contratual 2026">
+                                </folder-card>
+
+                            </div>
+                        </div>
+                        <!-- SUBTAB 2025 -->
+                        <div id="sub-doc-2025" class="subtab-content">
+                            <div class="sheet-grid">
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/197unQ_hEEXA4GNM0twOHziL4PnCUqmHw?usp=sharing"
+                                    label="ADITIVOS" title="Termos Aditivos: Contratos 2025">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/17dvNoM3J0-bL-JXIIA6jGKZX4zJfa5fp?usp=sharing"
+                                    label="APOSTILAMENTOS" title="Apostilamentos: Contratos 2025">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1WY8_wB4DXK6VOOq68smxEnNtBPcs1v_W?usp=sharing"
+                                    label="REPACTUAÇÃO" title="Avisos de Repactuação 2025">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1EGW8zcT6f1uC78D0dpr23UrNiKbi8v7T?usp=sharing"
+                                    label="CHECKLIST" title="Checklist Conforme Lei 15.608-2007 e 14-133-2021">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1F1JrFWV384lshMCDNMMoPId8ZKT3I8Jh?usp=sharing"
+                                    label="CONTRATOS" title="Modelo de Contratos 2025">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/16gCc7VOlKNp57FliMsWAZkd0m5PKzg9A?usp=sharing"
+                                    label="CONVÊNIOS" title="Modelo de Convênios 2025">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1oB-lv5QcJvlfiSRzahUBC7KjcX6ZqHBc?usp=sharing"
+                                    label="CREDENCIAMENTOS" title="Modelos de Credenciamento 2025">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1Ph_TmXtC4YCQ1bW-f-geqGm_qwVfl7kY?usp=sharing"
+                                    label="DEC.AUTENT" title="Modelo de Declaração de Autenticidade 2025">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1FcWF5b2hr0tehBYL8hUOSyR2xxYOnYQi?usp=sharing"
+                                    label="DESPACHOS" title="Modelo de Despachos 2025">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1RMBdFELg4QGjejNaPg-6g46HSQ_t8-TK?usp=sharing"
+                                    label="LOC.IMOVÉIS" title="Locação de Imóveis 2025">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1hKj8iPXgNV5xklq4VPPZUvj6w-E_IW6p?usp=sharing"
+                                    label="RECISÕES" title="Modelos de Recisões 2025">
+                                </folder-card>
+
+                            </div>
+                        </div>
+                        <!-- SUBTAB ARQUIVO -->
+                        <div id="sub-doc-diversos" class="subtab-content">
+                            <div class="sheet-grid">
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1onNfchWevv1x_mstJ9c6Qu_SCQapgE77?usp=sharing"
+                                    label="DIVERSOS" title="Modelos de Documentos Diversos">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/10M7KNMTZW__85r5BOFCgtNGgj-Nr2adX?usp=sharing"
+                                    label="OFÍCIOS" title="Modelos de Ofícios">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1S7Lkr-qbRXXYaLuqDDsQPSy9blgb3v34?usp=sharing"
+                                    label="RELATÓRIOS" title="Modelos de Relatórios de Contratos por Força">
+                                </folder-card>
+                            </div>
+                        </div>
+                        <!-- SUBTAB ORGANIZACIONAL -->
+                        <div id="sub-doc-instituc" class="subtab-content">
+                            <div class="sheet-grid">
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1f8OLRb0LIsW0qfFAH32gP2zxc-gFQcST?usp=sharing"
+                                    label="ORGANOGRAMAS" title="Organograma e Hierarquia Institucionais SESP">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1kD4JAKuBJ5nf4HJuCwtSMHkUkeKt0WGU?usp=sharing"
+                                    label="DECRETOS" title="Decretos estaduais relacionados à SESP">
+                                </folder-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1JsGM8Y2fpTVaGBLQf-QIeoNDjcoveRn2?usp=sharing"
+                                    label="TREINAMENTO" title="Decretos estaduais relacionados à SESP">
+                                </folder-card>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div><!-- /tab-panel-body -->
+            </div>
+
+            <!-- ABA 1.5: EDITOR -->
+            <div id="editor" class="tab-content">
+                <div class="tab-title">Editor de Documentos</div>
+                <div class="tab-panel-body">
+                    <document-editor-panel></document-editor-panel>
+                </div>
+            </div>
+
+            <!-- ABA 2: MÁSCARAS -->
+            <div id="mascaras" class="tab-content">
+                <div class="tab-title">Ferramentas de Máscaras</div>
+
+                <!-- Subtab navigation: ferramentas -->
+                <div class="subtab-nav" role="tablist" aria-label="Subtabs Ferramentas">
+                    <button class="subtab-btn active" data-subtab="sub-removedor"><i
+                            class="bi bi-eraser"></i><span>Genérico</span></button>
+                    <button class="subtab-btn" data-subtab="sub-eprotocolo"><i
+                            class="bi bi-hash"></i><span>eProtocolo</span></button>
+                    <button class="subtab-btn" data-subtab="sub-gms"><i
+                            class="bi bi-slash-lg"></i><span>N.GMS</span></button>
+                </div>
+
+                <!-- Subtab contents -->
+                <div class="subtab-contents">
+                    <!-- REMOVEDOR DE MÁSCARA -->
+                    <div id="sub-removedor" class="subtab-content active">
+                        <div class="section-title">Diversos</div>
+                        <tool-panel heading="Removedor de Máscara"
+                            desc="Remove formatação de CPF, CNPJ, eProtocolo e números GMS">
+                            <form class="tool-body form-tool" data-tool="removeMask">
+                                <div class="input-group">
+                                    <label for="input-remove-mask">Digite o valor com máscara:</label>
+                                    <input type="text" id="input-remove-mask" name="value"
+                                        placeholder="Ex: 123.456.789-00 ou 25.264.314-1" class="input-field"
+                                        aria-label="Input para remover máscara">
+                                </div>
+                                <tool-result primary-icon="bi bi-eraser-fill" primary-label="Remover"
+                                    result-id="remove-mask-result"></tool-result>
+                            </form>
+                        </tool-panel>
+                    </div>
+
+                    <!-- EPROTOCOLO SUBTAB -->
+                    <div id="sub-eprotocolo" class="subtab-content">
+                        <tool-panel heading="Máscara eProtocolo" desc="Formata para padrão: XX.XXX.XXX-X">
+                            <form class="tool-body form-tool" data-tool="addMaskEprotocolo">
+                                <div class="input-group">
+                                    <label for="input-eprotocolo">Digite apenas números (9 dígitos):</label>
+                                    <input type="text" id="input-eprotocolo" name="value" placeholder="Ex: 252643141"
+                                        class="input-field" inputmode="numeric" pattern="[0-9]*"
+                                        title="Digite apenas números" aria-label="Input para eProtocolo">
+                                </div>
+                                <tool-result primary-icon="bi bi-magic" primary-label="Adicionar"
+                                    result-id="eprotocolo-result"></tool-result>
+                            </form>
+                        </tool-panel>
+                    </div>
+
+                    <!-- ADICIONA MÁSCARA GMS -->
+                    <div id="sub-gms" class="subtab-content">
+                        <tool-panel heading="Adiciona Máscara Número GMS"
+                            desc="Formata para padrão: XXX/XXXX (número variável/ano)">
+                            <form class="tool-body form-tool" data-tool="addMaskGMS">
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label for="input-gms-number">Número GMS:</label>
+                                        <input type="text" id="input-gms-number" name="gms_number" placeholder="Ex: 819"
+                                            class="input-field" inputmode="numeric" pattern="[0-9]*"
+                                            title="Digite apenas números" aria-label="Número GMS">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="input-gms-year">Ano:</label>
+                                        <input type="text" id="input-gms-year" name="gms_year" placeholder="Ex: 2025"
+                                            class="input-field" maxlength="4" inputmode="numeric" pattern="[0-9]*"
+                                            title="Digite o ano com 4 dígitos" aria-label="Ano GMS">
+                                    </div>
+                                </div>
+                                <tool-result primary-icon="bi bi-magic" primary-label="Adicionar"
+                                    result-id="gms-result"></tool-result>
+                            </form>
+                        </tool-panel>
+                    </div>
+                </div> <!-- /subtab-contents -->
+
+                <div class="section-title">Dados Pessoais / Empresa</div>
+                <div class="subtab-nav" role="tablist" aria-label="Subtabs Dados">
+                    <button class="subtab-btn active" data-subtab="sub-cpf"><i
+                            class="bi bi-person-badge"></i><span>CPF</span></button>
+                    <button class="subtab-btn" data-subtab="sub-cnpj"><i
+                            class="bi bi-building"></i><span>CNPJ</span></button>
+                </div>
+
+                <div class="subtab-contents">
+                    <div id="sub-cpf" class="subtab-content active">
+                        <tool-panel heading="CPF" desc="Formata para padrão: XXX.XXX.XXX-XX (dados pessoais)">
+                            <form class="tool-body form-tool" data-tool="addMaskCPF">
+                                <div class="input-group">
+                                    <label for="input-cpf">Digite apenas números (11 dígitos):</label>
+                                    <input type="text" id="input-cpf" name="cpf" placeholder="Ex: 12345678900"
+                                        class="input-field" maxlength="14" title="Digite o CPF" aria-label="CPF">
+                                </div>
+                                <tool-result primary-icon="bi bi-magic" primary-label="Adicionar"
+                                    result-id="cpf-result"></tool-result>
+                            </form>
+                        </tool-panel>
+                    </div>
+                    <div id="sub-cnpj" class="subtab-content">
+                        <tool-panel heading="CNPJ" desc="Formata para padrão: XX.XXX.XXX/0001-XX (dados empresa)">
+                            <form class="tool-body form-tool" data-tool="addMaskCNPJ">
+                                <div class="input-group">
+                                    <label for="input-cnpj-add">Digite apenas números (14 dígitos):</label>
+                                    <input type="text" id="input-cnpj-add" name="cnpj" placeholder="Ex: 12345678000199"
+                                        class="input-field" maxlength="18" title="Digite o CNPJ"
+                                        aria-label="CNPJ empresa">
+                                </div>
+                                <tool-result primary-icon="bi bi-magic" primary-label="Adicionar"
+                                    result-id="cnpj-add-result"></tool-result>
+                            </form>
+                        </tool-panel>
+                    </div>
+                </div> <!-- /subtab-contents -->
+            </div> <!-- /mascaras -->
+
+            <div id="datas" class="tab-content">
+                <div class="tab-title">Conversor Universal</div>
+                <div class="converter-subtab-bar">
+                    <div class="subtab-nav" role="tablist" aria-label="Subtabs Conversor">
+                        <button class="subtab-btn active" data-subtab="sub-data-final"><i
+                                class="bi bi-calendar-plus"></i><span>Data Final</span></button>
+                        <button class="subtab-btn" data-subtab="sub-dias-restantes"><i
+                                class="bi bi-calendar-range"></i><span>Dias Restantes</span></button>
+                        <button class="subtab-btn" data-subtab="sub-por-extenso"><i class="bi bi-type"></i><span>Por
+                                Extenso</span></button>
+                    </div>
+                    <button class="calendar-tab-trigger" type="button" popovertarget="calendar-view-popover"
+                        aria-haspopup="dialog" title="Exibir calendário SESP configurado"
+                        aria-label="Exibir calendário SESP configurado">
+                        <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="subtab-contents">
+
+                    <!-- TRANSFORMADOR DE DATA -->
+                    <div id="sub-data-final" class="subtab-content active">
+                        <tool-panel heading="Calcular Data Final de Vigência"
+                            desc="Calcule a data final por meses, anos ou dias corridos.">
+                            <form class="tool-body form-tool" data-tool="calculateDateValidity">
+
+                                <details class="rules-accordion">
+                                    <summary><i class="bi bi-info-circle" aria-hidden="true"></i> Regras de cálculo
+                                    </summary>
+                                    <div class="info-box regras-box">
+                                        <ul>
+                                            <li>Data-base: assinatura quando o vínculo estiver ativo; caso contrário,
+                                                início da vigência informado manualmente.</li>
+                                            <li>Dias: a data-base não muda. Marcada, ela conta como dia 1; desmarcada,
+                                                o dia 1 é o dia seguinte. Exemplo: 180 dias desde 01/01/2026 terminam
+                                                em 29/06/2026 na contagem inclusiva ou 30/06/2026 na exclusiva.</li>
+                                            <li>Meses: data-base + duração em meses - 1 dia (período inclusivo).</li>
+                                            <li>Anos: data-base + duração em anos (mesmo dia).</li>
+                                        </ul>
+                                    </div>
+                                </details>
+
+                                <div class="expiration-start-toolbar">
+                                    <label class="expiration-checkbox-label" for="input-start-matches-signature">
+                                        <input type="checkbox" id="input-start-matches-signature"
+                                            name="start_matches_signature" value="on" checked>
+                                        <span class="expiration-switch" aria-hidden="true"></span>
+                                        <span>Data de início igual à assinatura</span>
+                                    </label>
+                                </div>
+
+                                <div class="input-row expiration-date-row">
+                                    <div class="input-group">
+                                        <label for="input-expiration-signature">Data da Assinatura:</label>
+                                        <input type="text" id="input-expiration-signature" name="signature_date"
+                                            class="input-field" data-behavior="date-format" inputmode="numeric"
+                                            maxlength="10" placeholder="DD/MM/AAAA" aria-label="Data da assinatura"
+                                            disabled>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="input-date-start">Data de Início:</label>
+                                        <input type="text" id="input-date-start" name="date_start" class="input-field"
+                                            data-behavior="date-format" inputmode="numeric" maxlength="10"
+                                            placeholder="DD/MM/AAAA" aria-label="Data de início">
+                                    </div>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label for="select-unit">Unidade de Tempo:</label>
+                                        <select id="select-unit" name="time_unit" class="input-field"
+                                            aria-label="Unidade de tempo">
+                                            <option value="">Selecione...</option>
+                                            <option value="years">Anos</option>
+                                            <option value="months">Meses</option>
+                                            <option value="days">Dias</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="input-duration">Duração:</label>
+                                        <input type="number" id="input-duration" name="duration" placeholder="Ex: 12"
+                                            class="input-field" min="1" max="36500" step="1" aria-label="Duração">
+                                    </div>
+                                </div>
+
+                                <tool-result primary-icon="bi bi-calendar-check" primary-label="Calcular"
+                                    result-id="date-result"></tool-result>
+                            </form>
+                        </tool-panel>
+                    </div> <!-- /sub-data-final -->
+
+                    <div id="sub-dias-restantes" class="subtab-content">
+                        <tool-panel heading="Dias Restantes até Vencimento"
+                            desc="Informe a data inicial e a data final do contrato e veja quantos dias há entre elas">
+                            <form class="tool-body form-tool" data-tool="calculateDaysRemaining">
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label for="input-date-start-days">Data Inicial (DD/MM/YYYY):</label>
+                                        <input type="text" id="input-date-start-days" name="date_start"
+                                            class="input-field" placeholder="01/01/2026"
+                                            title="Digite a data no formato DD/MM/YYYY" aria-label="Data inicial">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="input-date-final">Data Final (DD/MM/YYYY):</label>
+                                        <input type="text" id="input-date-final" name="date_final" class="input-field"
+                                            placeholder="01/01/2026" title="Digite a data no formato DD/MM/YYYY"
+                                            aria-label="Data final">
+                                    </div>
+                                </div>
+                                <tool-result primary-icon="bi bi-calendar-range" primary-label="Calcular Dias"
+                                    result-id="days-result"></tool-result>
+                            </form>
+                        </tool-panel>
+                    </div> <!-- /sub-dias-restantes -->
+
+                    <!-- POR EXTENSO -->
+                    <div id="sub-por-extenso" class="subtab-content">
+                        <tool-panel heading="Escrever Por Extenso"
+                            desc="Converte números, datas e valores monetários para texto por extenso">
+                            <form class="tool-body form-tool" data-tool="escreverPorExtenso">
+                                <input type="hidden" name="case_mode" value="lowercase">
+                                <div class="case-toggle-group" role="group" aria-label="Modo de escrita por extenso">
+                                    <button type="button" class="btn icon-only case-mode-btn active"
+                                        data-case="lowercase" title="Minúsculas (padrão)" aria-pressed="true"
+                                        aria-label="Minúsculas">
+                                        <i class="bi bi-arrow-down-short"></i>
+                                    </button>
+                                    <button type="button" class="btn icon-only case-mode-btn" data-case="capitalize"
+                                        title="Primeira letra maiúscula" aria-pressed="false"
+                                        aria-label="Primeira letra maiúscula">
+                                        <i class="bi bi-text-paragraph"></i>
+                                    </button>
+                                    <button type="button" class="btn icon-only case-mode-btn" data-case="uppercase"
+                                        title="MAIÚSCULAS" aria-pressed="false" aria-label="MAIÚSCULAS">
+                                        <i class="bi bi-arrow-up-short"></i>
+                                    </button>
+                                </div>
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label for="input-por-extenso-numero">Número inteiro</label>
+                                        <input type="text" id="input-por-extenso-numero" name="entrada_numero"
+                                            class="input-field" placeholder="Ex: 1234" title="Digite um número inteiro"
+                                            aria-label="Número inteiro para conversão por extenso">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="input-por-extenso-data">Data (DD/MM/YYYY)</label>
+                                        <input type="text" id="input-por-extenso-data" name="entrada_data"
+                                            class="input-field" data-behavior="date-format" placeholder="Ex: 01/01/2024"
+                                            title="Digite uma data no formato DD/MM/YYYY"
+                                            aria-label="Data para conversão por extenso">
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="input-por-extenso-moeda">Valor monetário</label>
+                                    <input type="text" id="input-por-extenso-moeda" name="entrada_moeda"
+                                        class="input-field" data-behavior="currency-format"
+                                        placeholder="Ex: R$ 1.234,56"
+                                        title="Digite um valor monetário no formato R$ XXX,XX"
+                                        aria-label="Valor monetário para conversão por extenso">
+                                </div>
+                                <div class="input-note">Preencha apenas um campo. Use pontos para milhares e vírgula
+                                    para centavos.</div>
+                                <tool-result primary-icon="bi bi-type" primary-label="Converter"
+                                    result-id="extenso-result"></tool-result>
+                            </form>
+                        </tool-panel>
+                    </div> <!-- /sub-por-extenso -->
+
+                </div> <!-- /subtab-contents -->
+
+            </div> <!-- /datas -->
+
+            <!-- ABA 3: CONSULTAS -->
+            <div id="consultas" class="tab-content">
+                <div class="tab-title">Ferramentas de Consulta</div>
+
+                <!-- PESQUISAR EMPRESA POR CNPJ -->
+                <tool-panel heading="Pesquisar Empresa por CNPJ"
+                    desc="Busca dados da empresa usando API pública de CNPJ">
+                    <form class="tool-body form-tool" data-tool="searchCNPJ">
+                        <div class="input-group">
+                            <label for="input-cnpj">CNPJ:</label>
+                            <input type="text" id="input-cnpj" name="cnpj"
+                                placeholder="Ex: 76.564.624/0003-65 ou 76564624000365" class="input-field"
+                                maxlength="18" inputmode="numeric" title="Digite CNPJ com ou sem máscara"
+                                aria-label="CNPJ">
+                        </div>
+
+                        <tool-result primary-icon="bi bi-search" primary-label="Pesquisar"
+                            result-id="cnpj-result"></tool-result>
+                        <div id="cnpj-loading" class="loading" style="display: none;">Buscando...</div>
+                    </form>
+                </tool-panel>
+            </div>
+
+            <div id="settings" class="tab-content">
+                <div class="tab-title">Configurações</div>
+                <tool-panel heading="Contagem de prazos" desc="Defina a convenção padrão usada no cálculo de vigência.">
+                    <div class="tool-body settings-section">
+                        <label class="expiration-checkbox-label" for="settings-include-start-date">
+                            <input type="checkbox" id="settings-include-start-date" checked>
+                            <span class="expiration-switch" aria-hidden="true"></span>
+                            <span>Contar a data-base como dia 1 do prazo</span>
+                        </label>
+                        <p class="settings-help-text" id="settings-help-text">A data-base escolhida no Conversor
+                            permanece a mesma. Marcado, ela conta como dia 1; desmarcado, a contagem começa no dia
+                            seguinte. Exemplo: 180 dias desde 01/01/2026 resultam em 29/06/2026 com contagem inclusiva
+                            ou 30/06/2026 com contagem exclusiva.</p>
+                        <p class="settings-save-status" id="settings-save-status" role="status" aria-live="polite"></p>
+                    </div>
+                </tool-panel>
+                <tool-panel heading="Calendário de feriados SESP" desc="Importe e revise os feriados para cada ano.">
+                    <div class="tool-body settings-section">
+                        <p>O calendário é informativo e pode ser atualizado a qualquer momento.</p>
+                        <button type="button" class="calendar-config-btn" id="settings-open-calendar">
+                            <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+                            <span>Configurar feriados SESP</span>
+                        </button>
+                    </div>
+                </tool-panel>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="calendar-view-popover" popover class="info-popover calendar-view-popover" role="dialog"
+        aria-label="Calendário configurado de feriados e pontos facultativos">
+        <button type="button" class="popover-close-btn" popovertarget="calendar-view-popover" popovertargetaction="hide"
+            aria-label="Fechar calendário">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+        <div class="calendar-view-heading">
+            <p class="info-popover-title"><strong>Feriados e pontos facultativos SESP</strong></p>
+            <div class="calendar-view-controls">
+                <div class="input-group calendar-view-year-control">
+                    <label for="calendar-view-year">Ano:</label>
+                    <select id="calendar-view-year" class="input-field" aria-label="Ano do calendário exibido"></select>
+                </div>
+                <button type="button" class="calendar-config-btn" id="calendar-view-config">
+                    <i class="bi bi-gear" aria-hidden="true"></i><span>Configurar</span>
+                </button>
+            </div>
+        </div>
+        <p class="calendar-config-status" id="calendar-view-status" role="status" aria-live="polite"></p>
+        <div class="calendar-view-summary">
+            <p class="calendar-legend-text">
+                <span class="legend-item feriado">Feriado/Recesso</span>
+                <span class="legend-item facultativo">Ponto facultativo</span>
+                <span class="legend-item fim-semana">Fim de semana</span>
+            </p>
+            <div class="calendar-view-year-meta">
+                <small id="calendar-view-leap-indicator" class="calendar-leap-indicator" aria-live="polite" hidden>
+                    Bissexto
+                </small>
+            </div>
+        </div>
+        <div class="calendar-grid-wrap calendar-view-grid" id="calendar-view-grid" role="group"
+            aria-label="Calendário anual de feriados configurados"></div>
+    </div>
+
+    <div id="calendario-config-popover" popover class="info-popover calendar-config-popover" role="dialog"
+        aria-label="Configuração do calendário de feriados da SESP">
+        <button type="button" class="popover-close-btn" popovertarget="calendario-config-popover"
+            popovertargetaction="hide" aria-label="Fechar configuração do calendário">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+        <div class="calendar-config-header-row">
+            <p class="info-popover-title"><strong>Calendário de Feriados SESP</strong></p>
+        </div>
+        <div id="calendar-config-fields" class="calendar-config-fields">
+            <div class="input-group">
+                <label for="calendar-source-year">Ano:
+                    <small id="calendar-config-leap-indicator" class="calendar-leap-indicator" aria-live="polite"
+                        hidden>Bissexto</small>
+                </label>
+                <select id="calendar-source-year" class="input-field"
+                    aria-label="Ano do calendário a configurar"></select>
+            </div>
+            <div class="input-group">
+                <label for="calendar-source-text">Calendário oficial de feriados:</label>
+                <textarea id="calendar-source-text" class="input-field calendar-source-text"
+                    placeholder="I - Feriado nacional: 1º de janeiro&#10;II - Recesso administrativo: 24 de dezembro&#10;III - Recesso facultativo: 31 de dezembro"
+                    aria-describedby="calendar-source-hint"></textarea>
+                <small id="calendar-source-hint">Confira as datas importadas e ajuste o calendário manualmente se
+                    necessário.</small>
+            </div>
+            <div class="button-group calendar-config-actions">
+                <button type="button" class="btn btn-primary" id="calendar-import-btn">
+                    <i class="bi bi-upload" aria-hidden="true"></i><span class="btn-label">Importar</span>
+                </button>
+                <button type="button" class="btn btn-clear" id="calendar-clear-btn">
+                    <i class="bi bi-trash" aria-hidden="true"></i><span class="btn-label">Limpar</span>
+                </button>
+            </div>
+            <p class="calendar-last-import" id="calendar-last-import">Sem importação registrada para este ano.</p>
+        </div>
+        <div class="calendar-grid-wrap calendar-editor-grid" id="calendar-editor-grid" role="group"
+            aria-label="Calendário editável do ano selecionado"></div>
+        <p class="calendar-config-status" id="calendar-config-status" role="status" aria-live="polite"></p>
+        <p class="calendar-popover-hint">A consulta do calendário não altera os cálculos de vigência.</p>
+    </div>
+
+    <!-- Toast de feedback nativo (Popover API) -->
+    <div id="feedback-toast" popover="manual" role="status" aria-live="polite"></div>
+
+    <!-- Popover centralizado: Regras de cálculo (aba Datas) -->
+    <div id="regras-popover" popover class="info-popover" role="dialog" aria-label="Regras de cálculo">
+        <button class="popover-close-btn" popovertarget="regras-popover" popovertargetaction="hide" aria-label="Fechar">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+        <p class="info-popover-title"><strong>Regras de Cálculo</strong></p>
+        <ul>
+            <li>A data-base é a assinatura com o vínculo ativo; sem vínculo, é o início da vigência manual.</li>
+            <li>Em <strong>Dias</strong>, a preferência define se a data-base conta como dia 1. Exemplo inclusivo:
+                180 dias desde 01/01/2026 terminam em 29/06/2026.</li>
+            <li>Em <strong>Meses</strong>: data-base + duração em meses − 1 dia (período inclusivo).</li>
+            <li>Em <strong>Anos</strong>: data-base + duração em anos (mesmo dia).</li>
+        </ul>
+    </div>
+
+    <!-- scripts split for better organization -->
+    <script type="module" src="../src/js/main.js?v=20260330"></script>
+</body>
+
+</html>

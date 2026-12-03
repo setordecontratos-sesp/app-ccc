@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- ═══ SEO & Identidade Institucional ══════════════════════════════════ -->
+    <title>Unidades-fsp | Diretoria de Estratégia e Tecnologia — SESP-PR.DEST.CCC</title>
+    <meta name="description"
+        content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC. Acesso aos materiais de trabalho das unidades policiais.">
+    <meta name="keywords"
+        content="SESP, DEST, Secretaria de Segurança Pública, Paraná, SESP-PR, ferramentas, máscara CPF, máscara CNPJ, eProtocolo, GMS, vigência de contrato, consulta CNPJ, BrasilAPI, transparência pública, gestão pública">
+    <meta name="author" content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <meta name="application-name" content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <meta name="generator" content="Vanilla JS — sem frameworks">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0d3b6e">
+
+    <!-- Ferramenta interna: não deve ser indexada por buscadores públicos -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Privacidade: nenhuma URL interna vaza para serviços externos -->
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; font-src 'self' https://cdn.jsdelivr.net data:; style-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self';">
+
+    <!-- ═══ Open Graph — compartilhamento interno (Teams, e-mail, etc.) ════ -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Unidades-fsp | Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <meta property="og:description"
+        content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC. Materiais de trabalho das unidades policiais.">
+    <meta property="og:image" content="../src/images/logo-sesp-dest.png">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+
+    <link rel="shortcut icon" href="../src/images/favicon.png" type="image/x-icon">
+    <script src="../src/js/theme-preload.js"></script>
+    <link rel="stylesheet" href="../src/styles/ferramentas.css?v=20260330">
+    <link rel="stylesheet" href="../src/styles/fsppr.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- em ferramentas/index.html -->
+    <link rel="manifest" href="../manifest.json">
+
+    <!-- Configuração para instalação como PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC">
+    <link rel="apple-touch-icon" href="../src/images/icon-192.png">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="../ferramentas" class="fsppr-brand-link">
+                <img width="70" src="../src/images/logo-sesp-dest.png"
+                    alt="Diretoria de Estratégia e Tecnologia —  SESP-PR.DEST.CCC" class="fsppr-brand-image">
+                <span class="fsppr-brand-label">Unidades-fsp</span>
+            </a>
+        </div>
+        <nav>
+            <a href="../ferramentas" class="header-link">
+                <i class="bi bi-shield-exclamation " aria-hidden="true"></i><span>Ferramentas</span>
+            </a>
+            <a href="../" title="Ir para Início CCC" class="header-link">
+                <i class="bi-house" aria-hidden="true"></i>
+                <span class="nav-label">Início</span>
+            </a>
+        </nav>
+    </header>
+    <div class="ui-controls-bar" aria-label="Preferências de exibição">
+        <div class="font-size-group" role="group" aria-label="Tamanho da fonte">
+            <button class="ctrl-btn font-btn-sm" data-font="sm" title="Fonte pequena"
+                aria-label="Fonte pequena">A</button>
+            <button class="ctrl-btn font-btn-md" data-font="md" title="Fonte média" aria-label="Fonte média">A</button>
+            <button class="ctrl-btn font-btn-lg" data-font="lg" title="Fonte grande"
+                aria-label="Fonte grande">A</button>
+        </div>
+        <button class="ctrl-btn theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro"
+            title="Alternar tema claro/escuro">
+            <i class="bi bi-sun-fill" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <!-- TAB NAVIGATION -->
+            <!-- <details> só visível no mobile via CSS; tab-nav fora do details para funcionar no desktop -->
+            <details id="mobile-tab-details">
+                <summary><i class="bi bi-list" aria-hidden="true"></i> Menu de Unidades-fsp</summary>
+            </details>
+            <div class="tab-nav" id="main-tab-nav" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="pmpr" title="Área de trabalho da PMPR">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="28px" width="28px"
+                        fill="#666666">
+                        <path
+                            d="M9.2,15.6L12,13.5l2.75,2.1L13.7,12.2L16.5,10H13.1L12,6.6L10.9,10H7.5l2.75,2.2L9.2,15.6ZM12,22q-3.47-0.88-5.74-3.99T4,11.1V5l8-3l8,3v6.1q0,3.8-2.26,6.91T12,22Zm0-2.1q2.6-0.82 4.3-3.3T18,11.1V6.38L12,4.13L6,6.38V11.1q0,3.03 1.7,5.5T12,19.9ZM12,12Z" />
+                    </svg>
+                    <i class="tab-icon" aria-hidden="true"></i>PMPR</button>
+                <button type="button" class="tab-btn" data-tab="cbmpr" title="Área de trabalho da CBMPR">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"
+                        fill="#666666">
+                        <path
+                            d="M6.98,18V11.98L7.23,11h9.5l0.25,0.97V18h-10ZM9,13v3h6V13H9Zm3.69-7.31q0.29-0.29 0.29-0.71T12.69,4.26Q12.4,3.97 11.98,3.97T11.26,4.26T10.98,4.97t0.29,0.71q0.29,0.29 0.71,0.29t0.71-0.29ZM16,5.55V4.4L14.95,4.6q0.03,0.1 0.03,0.19q0,0.09 0,0.19t0,0.19T14.95,5.35L16,5.55ZM6.98,11.98q0-1.58 0.88-2.83t2.27-1.8Q9.85,7.15 9.64,6.89T9.28,6.3L5,5.47v-1L9.28,3.65Q9.65,2.9 10.36,2.42t1.61-0.47q0.57,0 1.1,0.22T14,2.75l4-0.78v6L14,7.2q-0.05,0.05-0.09,0.07T13.83,7.35q1.4,0.55 2.28,1.8t0.88,2.83H15q0-1.25-0.88-2.11T12,9T9.88,9.86Q9,10.73 9,11.98H6.98ZM8.98,22q-0.82,0-1.41-0.59T6.98,20V18H9v2h6V18h1.98v2q0,0.82-0.59,1.41T14.98,22h-6Z" />
+                    </svg>
+                    <i class="tab-icon" aria-hidden="true"></i>CBMPR</button>
+                <button type="button" class="tab-btn" data-tab="pcpr" title="Área de trabalho da PCPR">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"
+                        fill="#666666">
+                        <path
+                            d="M9.51,11.99Q8.5,10.98 8.5,9.5q0-1.48 1.01-2.49T12,6t2.49,1.01T15.5,9.5t-1.01,2.49T12,13q-1.47,0-2.49-1.01Zm3.56-1.41Q13.5,10.15 13.5,9.5T13.08,8.42T12,8T10.93,8.42T10.5,9.5t0.43,1.07T12,11t1.08-0.43ZM12,22q-3.47-0.88-5.74-3.99T4,11.1V5l8-3l8,3v6.1q0,3.8-2.26,6.91T12,22Zm0-10Zm0-7.88L6,6.38V11.1q0,1.35 0.38,2.63t1.03,2.4Q8.45,15.6 9.6,15.3T12,15t2.4,0.3t2.2,0.83q0.65-1.13 1.02-2.4T18,11.1V6.38L12,4.13ZM10.25,17.2Q9.4,17.4 8.63,17.75q0.72,0.75 1.58,1.3T12,19.9q0.95-0.3 1.8-0.85t1.57-1.3Q14.6,17.4 13.75,17.2T12,17t-1.75,0.2Z" />
+                    </svg>
+                    <i class="tab-icon" aria-hidden="true"></i>PCPR</button>
+                <button type="button" class="tab-btn" data-tab="pcipr" title="Área de trabalho da PCIPR">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"
+                        fill="#666666">
+                        <path
+                            d="M5,21V19h5V17q-2.07,0-3.54-1.46T5,12q0-1.53 0.84-2.78Q6.68,7.97 8.1,7.4Q8.3,6.55 8.99,6.02T10.55,5.5L10,3.95L10.95,3.6L10.6,2.7L12.5,2l0.3,0.95L13.75,2.6l2.75,7.5l-0.95,0.35L15.9,11.4L14,12.1l-0.3-0.95L12.75,11.5l-0.6-1.65q-0.38,0.35-0.86,0.53T10.3,10.5q-0.55-0.05-1.03-0.34T8.45,9.45q-0.68,0.4-1.06,1.07T7,12q0,1.25 0.88,2.13T10,15h8v2H13v2h6v2H5ZM13.65,9.55l0.9-0.35l-1.7-4.7L11.9,4.85l1.75,4.7ZM11.21,8.71Q11.5,8.42 11.5,8q0-0.43-0.29-0.71T10.5,7Q10.08,7 9.79,7.29T9.5,8q0,0.42 0.29,0.71T10.5,9t0.71-0.29Zm2.44,0.84ZM10.5,8Zm0,0Z" />
+                    </svg>
+                    <i class="tab-icon" aria-hidden="true"></i>PCIPR</button>
+                <button type="button" class="tab-btn" data-tab="deppen" title="Área de trabalho da DEPPEN">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"
+                        fill="#666666">
+                        <path
+                            d="M12,22q-3.47-0.88-5.74-3.99T4,11.1V5l8-3l8,3v6.1q0,3.8-2.26,6.91T12,22Zm0-2.1q2.6-0.82 4.3-3.3T18,11.1V6.38L12,4.13L6,6.38V11.1q0,3.03 1.7,5.5T12,19.9ZM12,12Z" />
+                    </svg>
+                    <i class="tab-icon" aria-hidden="true"></i>DEPPEN</button>
+
+            </div>
+            <!-- ABA 1: PMPR -->
+            <div id="pmpr" class="tab-content active">
+                <div class="tab-title">Materiais de Trabalho</div>
+                <div class="tab-panel-body">
+                    <div class="subtab-nav" role="tablist" aria-label="Ano de referência">
+                        <button type="button" class="subtab-btn active" data-subtab="pmpr-plan-2027">
+                            <i class="bi bi-calendar-check" aria-hidden="true"></i><span>2027</span>
+                        </button>
+                    </div>
+                    <div class="subtab-contents">
+                        <!-- SUBTAB 2027 -->
+                        <div id="pmpr-plan-2027" class="subtab-content active">
+                            <div class="sheet-grid">
+                                <!-- SUBTAB 2027 - PLANILHAS -->
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1RO8KJpnc605uf0XND_YOMq8JSu7kWhgHwxCOW9i1Ke0/edit?usp=sharing"
+                                    label="Contratos PMPR" title="Contratos PMPR-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1nukLuvmr26NLMW2wlHpw9t2HFOtudG7D85vuxBkUxi4/edit?usp=sharing"
+                                    label="Aditivos PMPR" title="Aditivos PMPR-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1G5oC51-tTl1zwpgbRmQxYNc4YxYolm2KJKMZVRDwn9s/edit?usp=sharing"
+                                    label="Apostilamentos PMPR" title="Apostilamentos PMPR-2027"></sheet-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1lycbeUf-n7rlFBnWcfCpaU4HMxOVyIRg?usp=sharing"
+                                    label="Minutas Padronizadas" title="Minutas Padronizadas: PGE 2027">
+                                </folder-card>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- ABA 2: CBMPR -->
+            <div id="cbmpr" class="tab-content ">
+                <div class="tab-title">Materiais de Trabalho</div>
+                <div class="tab-panel-body">
+                    <div class="subtab-nav" role="tablist" aria-label="Ano de referência">
+                        <button type="button" class="subtab-btn active" data-subtab="cbmpr-plan-2027">
+                            <i class="bi bi-calendar-check" aria-hidden="true"></i><span>2027</span>
+                        </button>
+                    </div>
+                    <div class="subtab-contents">
+                        <!-- SUBTAB 2027 -->
+                        <div id="cbmpr-plan-2027" class="subtab-content active">
+                            <div class="sheet-grid">
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/13PyL9cK0D7NDni1cPvXLQwVwZI709PmKLV4TDX49wK0/edit?usp=sharing"
+                                    label="Contratos CBMPR" title="Contratos CBMPR-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1KPSZdFRhUzoZqpfgTEULV2tNNKO2TgRbvO8gW0O06j4/edit?usp=sharing"
+                                    label="Aditivos CBMPR" title="Aditivos CBMPR-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/18NMxfveJvdMeKVLGH-eDqU9TdTcoggmJJx72l_FDh_s/edit?usp=sharing"
+                                    label="Apostilamentos CBMPR" title="Apostilamentos CBMPR-2027"></sheet-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1R_eW8TFO6EtpqD_H567xrxX66lgrLgoM?usp=sharing"
+                                    label="Minutas Padronizadas" title="Minutas Padronizadas: PGE 2027">
+                                </folder-card>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ABA 3: PCPR -->
+            <div id="pcpr" class="tab-content ">
+                <div class="tab-title">Materiais de Trabalho</div>
+                <div class="tab-panel-body">
+                    <div class="subtab-nav" role="tablist" aria-label="Ano de referência">
+                        <button type="button" class="subtab-btn active" data-subtab="pcpr-plan-2027">
+                            <i class="bi bi-calendar-check" aria-hidden="true"></i><span>2027</span>
+                        </button>
+                    </div>
+                    <div class="subtab-contents">
+                        <!-- SUBTAB 2027 -->
+                        <div id="pcpr-plan-2027" class="subtab-content active">
+                            <div class="sheet-grid">
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1nS1l1UODL4Hspn1oWKxls7Hsrhsspn3xKEvgHnUR0_M/edit?usp=sharing"
+                                    label="Contratos PCPR" title="Contratos PCPR-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1qsNsnGNqyoTaKxt3MeBQ1UhLqhAbE3EwMmdSaE1um-s/edit?usp=sharing"
+                                    label="Aditivos PCPR" title="Aditivos PCPR-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1qZWOjcf-vQ-k2fBNHYEe0-0oM2arqaSSDR6XztTcr8Y/edit?usp=sharing"
+                                    label="Apostilamentos PCPR" title="Apostilamentos PCPR-2027"></sheet-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1GTrSpNvUVn5M3wZIC4drcSkQswZVHSDY?usp=sharing"
+                                    label="Minutas Padronizadas" title="Minutas Padronizadas: PGE 2027">
+                                </folder-card>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ABA 4: PCIPR -->
+            <div id="pcipr" class="tab-content ">
+                <div class="tab-title">Materiais de Trabalho</div>
+                <div class="tab-panel-body">
+                    <div class="subtab-nav" role="tablist" aria-label="Ano de referência">
+                        <button type="button" class="subtab-btn active" data-subtab="pcipr-plan-2027">
+                            <i class="bi bi-calendar-check" aria-hidden="true"></i><span>2027</span>
+                        </button>
+                    </div>
+                    <div class="subtab-contents">
+                        <!-- SUBTAB 2027 -->
+                        <div id="pcipr-plan-2027" class="subtab-content active">
+                            <div class="sheet-grid">
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1DZWl_8Yuob71s4OUKzYCyxdVN666GVPMXwIK1gYJ24o/edit?usp=sharing"
+                                    label="Contratos PCIPR" title="Contratos PCIPR-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1Z4jD1PEn3kkBRP7ycLDHO0Cy2oDUrXxSNdlMpwyk9T4/edit?usp=sharing"
+                                    label="Aditivos PCIPR" title="Aditivos PCIPR-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1tC--G_piVt3ybJbKFu5__6-eAmUkJKKf-rNdeyd99BY/edit?usp=sharing"
+                                    label="Apostilamentos PCIPR" title="Apostilamentos PCIPR-2027"></sheet-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1pBDIUp9kWlLfk3hOXsH90ns0JCmF6XWG?usp=sharing"
+                                    label="Minutas Padronizadas" title="Minutas Padronizadas: PGE 2027">
+                                </folder-card>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ABA 5: DEPPEN -->
+            <div id="deppen" class="tab-content ">
+                <div class="tab-title">Materiais de Trabalho</div>
+                <div class="tab-panel-body">
+                    <div class="subtab-nav" role="tablist" aria-label="Ano de referência">
+                        <button type="button" class="subtab-btn active" data-subtab="deppen-plan-2027">
+                            <i class="bi bi-calendar-check" aria-hidden="true"></i><span>2027</span>
+                        </button>
+                    </div>
+                    <div class="subtab-contents">
+                        <!-- SUBTAB 2027 -->
+                        <div id="deppen-plan-2027" class="subtab-content active">
+                            <div class="sheet-grid">
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1-sK8pdu_RaqpezMFvGOqKAnwroPWZXXO01wGtOsZj_0/edit?usp=sharing"
+                                    label="Contratos DEPPEN" title="Contratos DEPPEN-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1Bb4rpeKGF0FSqHwapj2rnDhR8yPW7e06sjSo3h7VNa0/edit?usp=sharing"
+                                    label="Aditivos DEPPEN" title="Aditivos DEPPEN-2027"></sheet-card>
+                                <sheet-card
+                                    href="https://docs.google.com/spreadsheets/d/1PqOqHNFV6oYRXttVgzXWDKFw1AmfBOVDoc-Ko6YBTmQ/edit?usp=sharing"
+                                    label="Apostilamentos DEPPEN" title="Apostilamentos DEPPEN-2027"></sheet-card>
+                                <folder-card
+                                    href="https://drive.google.com/drive/folders/1MLMqm0y0FA9V2nKtNHajWAAOkFZWesDR?usp=sharing"
+                                    label="Minutas Padronizadas" title="Minutas Padronizadas: PGE 2027">
+                                </folder-card>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- scripts split for better organization -->
+    <script type="module" src="../src/js/fsppr.js"></script>
+</body>
+
+</html>

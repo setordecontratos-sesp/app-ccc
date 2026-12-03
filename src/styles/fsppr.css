@@ -1,0 +1,14 @@
+.fsppr-brand-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.fsppr-brand-image {
+    margin-right: 12px;
+}
+
+.fsppr-brand-label {
+    color: white;
+    font-weight: bold;
+}
